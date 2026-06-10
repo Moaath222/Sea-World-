@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'pages/language_selection_page.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const DeepSeaQuizApp());
@@ -13,10 +14,7 @@ class DeepSeaQuizApp extends StatelessWidget {
     return MaterialApp(
       title: 'DeepSea Quiz',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0A2E5C)),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.dark(),
       home: const LanguageSelectionPage(),
     );
   }

@@ -1,30 +1,54 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:deepsea_quiz/main.dart';
+import 'package:deepsea_quiz/pages/quiz2_reef_page.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Language selection screen shows both language buttons',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const DeepSeaQuizApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Welcome'), findsOneWidget);
+    expect(find.text('English'), findsOneWidget);
+    expect(find.text('العربية'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('English flow navigates into quiz 1 and shows result dialog',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const DeepSeaQuizApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Start Quiz'), findsOneWidget);
+
+    await tester.tap(find.text('Start Quiz'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 1'), findsOneWidget);
+
+    // Question 1: "Not From The Deep Sea" is the correct answer.
+    await tester.tap(find.text('Not From The Deep Sea'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 2'), findsOneWidget);
+  });
+
+  testWidgets('Quiz 2 wrong answer reveals the correct one',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Quiz2ReefPage(language: 'en', quiz1Score: 5),
+    ));
+
+    await tester.tap(find.text('Pacific Reefs'));
+    await tester.pumpAndSettle();
+    expect(find.text('Wrong!'), findsOneWidget);
+    expect(find.text('Correct answer: Red Sea Reefs'), findsOneWidget);
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Quiz 2 - Question 2'), findsOneWidget);
   });
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../theme/app_theme.dart';
 import '../widgets/language_button.dart';
+import '../widgets/ocean_scaffold.dart';
 import 'fish_quiz_page.dart';
 import 'quiz2_reef_page.dart';
 
@@ -18,70 +20,81 @@ class ResultsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isArabic = language == 'ar';
+    final passed = score >= total / 2;
 
-    final Widget content = Scaffold(
-      backgroundColor: const Color(0xFF0A2E5C),
-      appBar: AppBar(
-        backgroundColor: const Color(0xFF0A2E5C),
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: Text(
-          isArabic ? 'النتيجة' : 'Results',
-          style: const TextStyle(color: Colors.white),
-        ),
-      ),
+    return OceanScaffold(
+      isArabic: isArabic,
+      title: isArabic ? 'النتيجة' : 'Results',
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              score >= total / 2 ? Icons.emoji_events : Icons.sentiment_neutral,
-              color: Colors.amber,
-              size: 80,
-            ),
-            const SizedBox(height: 24),
-            Text(
-              isArabic
-                  ? 'لقد أجبت على $score من $total سؤال بشكل صحيح!'
-                  : 'You got $score from $total answers right!',
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.trophy.withValues(alpha: 0.10),
+                  border: Border.all(
+                    color: AppColors.trophy.withValues(alpha: 0.4),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.trophy.withValues(alpha: 0.3),
+                      blurRadius: 40,
+                      spreadRadius: 4,
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  passed ? Icons.emoji_events_rounded : Icons.sentiment_neutral_rounded,
+                  color: AppColors.trophy,
+                  size: 64,
+                ),
               ),
-            ),
-            const SizedBox(height: 48),
-            LanguageButton(
-              label: isArabic ? 'أعد المحاولة' : 'Restart Quiz',
-              onTap: () {
-                Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(
-                    builder: (_) => FishQuizPage(language: language, score: 0),
-                  ),
-                  (route) => route.isFirst,
-                );
-              },
-            ),
-            const SizedBox(height: 16),
-            LanguageButton(
-              label: isArabic ? 'اختبار ٢' : 'Quiz 2 Test',
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => Quiz2ReefPage(language: language, quiz1Score: score),
-                  ),
-                );
-              },
-            ),
-          ],
+              const SizedBox(height: 32),
+              Text(
+                '$score / $total',
+                textAlign: TextAlign.center,
+                style: AppFonts.glowTitle(isArabic: false, fontSize: 48),
+              ),
+              const SizedBox(height: 16),
+              Text(
+                isArabic
+                    ? 'لقد أجبت على $score من $total سؤال بشكل صحيح!'
+                    : 'You got $score from $total answers right!',
+                textAlign: TextAlign.center,
+                style: AppFonts.heading(isArabic: isArabic, fontSize: 20),
+              ),
+              const SizedBox(height: 48),
+              LanguageButton(
+                label: isArabic ? 'أعد المحاولة' : 'Restart Quiz',
+                onTap: () {
+                  Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(
+                      builder: (_) => FishQuizPage(language: language, score: 0),
+                    ),
+                    (route) => route.isFirst,
+                  );
+                },
+              ),
+              const SizedBox(height: 16),
+              LanguageButton(
+                label: isArabic ? 'اختبار ٢' : 'Quiz 2 Test',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => Quiz2ReefPage(language: language, quiz1Score: score),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );
-
-    if (isArabic) {
-      return Directionality(textDirection: TextDirection.rtl, child: content);
-    }
-    return content;
   }
 }
