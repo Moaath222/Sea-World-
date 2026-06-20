@@ -53,17 +53,19 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter_launcher_icons:
-  ios: true
   android: true
-  image_path_ios: "assets/images/appstore.png"
-  image_path_android: "assets/images/playstore.png"
-  remove_alpha_ios: true
+  ios: true
+  image_path: "assets/images/appstore.png"
+  adaptive_icon_background: "#0E2340"
+  adaptive_icon_foreground: "assets/images/appstore.png"
+  min_sdk_android: 21
 
 flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
   assets:
+    - assets/google_fonts/
     - assets/images/page1.png
     - assets/images/page2.png
     - assets/images/page3.png
